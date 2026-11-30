@@ -3,6 +3,26 @@ import { type ChangelogVersion, AppPlatform } from "./types";
 export const changelog: ChangelogVersion[] = [
 	{
 		version: "先行版",
+		build: 1067,
+		date: "2026-11-30",
+		updates: {
+			feature: [
+				"设置里可以直接看到效果了。改视频卡片样式、玻璃和壁纸、视频页的环境光、Mini 播放器的按钮时，上面就有一块预览，改一下当场就变，不用再退出去看。",
+			],
+			improvement: [
+				"设置重新整理了一遍。视频卡片相关的选项都放进了新的「视频卡片」页，视频详情页相关的放进了新的「视频页」，底部标签单独一页。找不到原来的选项时，用设置顶上的搜索就能搜到。",
+				"选「紧凑型单列」时，也可以自己决定卡片底部显示什么了。",
+			],
+			bugfix: [
+				"修复选「紧凑型单列」时，封面上的弹幕数、播放量会被挤成两行。",
+				"修复听视频时看评论，点开回复后屏幕最底下的字会叠在一起。",
+				"修复点开评论回复时，偶尔还是会闪一下「暂无回复」。",
+			],
+		},
+		platforms: [AppPlatform.iOS],
+	},
+	{
+		version: "先行版",
 		build: 1066,
 		date: "2026-11-28",
 		updates: {
