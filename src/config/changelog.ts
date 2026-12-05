@@ -3,6 +3,22 @@ import { type ChangelogVersion, AppPlatform } from "./types";
 export const changelog: ChangelogVersion[] = [
 	{
 		version: "先行版",
+		build: 1069,
+		date: "2026-12-05",
+		updates: {
+			feature: [
+				"番剧支持自动连播：当前集播放完毕后自动播放下一集。可在「设置 › 播放与弹幕 › 自动播放下一 P」中关闭。",
+				"Mini 播放器长按倍速支持锁定：长按时上滑可锁定 2 倍速，下滑恢复正常速度。",
+				"全屏播放时支持双指切换画面比例：张开铺满屏幕，捏合恢复原始比例。",
+			],
+			improvement: [
+				"自动连播切换到下一个视频时，不再弹出播放控件，改为在画面顶部提示即将播放的内容。",
+			],
+		},
+		platforms: [AppPlatform.iOS],
+	},
+	{
+		version: "先行版",
 		build: 1068,
 		date: "2026-12-03",
 		updates: {
