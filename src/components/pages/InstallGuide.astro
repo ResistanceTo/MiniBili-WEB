@@ -1,0 +1,281 @@
+---
+// TestFlight 安装指南（/install/ 与 /en/install/ 共用）
+import BackToTop from "@components/ui/BackToTop.astro";
+import Breadcrumbs from "@components/ui/Breadcrumbs.astro";
+import BreadcrumbSchema from "@components/seo/BreadcrumbSchema.astro";
+import Layout from "@layouts/Layout.astro";
+import { productFacts } from "config/productFacts";
+import type { Lang } from "../../i18n/ui";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = "zh" } = Astro.props;
+const { platforms, sponsorship, testflightMaxTesters, telegramUrl } = productFacts;
+const siteBase = Astro.site?.href ?? "https://minibili.zhaohe.org/";
+const testflightAppUrl = "https://apps.apple.com/app/testflight/id899247664";
+const issuesUrl = "https://github.com/ResistanceTo/MiniBili-WEB/issues";
+
+const zh = {
+  title: "TestFlight 安装指南 - MiniBili B站第三方客户端",
+  description: `MiniBili 通过 Apple TestFlight 免费分发：先安装 TestFlight，再在 iPhone、iPad 或 Mac 上打开邀请链接即可安装，Apple Watch 版随 iOS 版一起安装。附系统要求、名额已满和测试版过期的处理方法。`,
+  home: { name: "首页", url: siteBase },
+  crumb: "安装指南",
+  eyebrow: "安装指南",
+  h1: "通过 TestFlight 安装 MiniBili",
+  intro: "MiniBili 只通过 Apple 官方的 TestFlight 分发，不上架 App Store，也不提供 IPA。安装分三步：先装 TestFlight，再在要使用的设备上打开邀请链接，最后在 TestFlight 里点「安装」。",
+  linksTitle: "邀请链接",
+  links: [
+    { device: "iPhone · iPad · Apple Watch", url: platforms.ios.downloadUrl, note: `需要 ${platforms.ios.name} / ${platforms.ipados.name} ${platforms.ios.minimumVersion}。三台设备共用这个链接，Apple Watch 版内置在 iOS 版里。` },
+    { device: "Mac", url: platforms.macos.downloadUrl, note: `需要 ${platforms.macos.name} ${platforms.macos.minimumVersion}。Mac 使用单独的链接。` },
+  ],
+  open: "在 TestFlight 中打开",
+  requirementsTitle: "系统要求",
+  requirements: [
+    { device: platforms.ios.device, value: `${platforms.ios.name} ${platforms.ios.minimumVersion}` },
+    { device: platforms.ipados.device, value: `${platforms.ipados.name} ${platforms.ipados.minimumVersion}` },
+    { device: platforms.watchos.device, value: `${platforms.watchos.name} ${platforms.watchos.minimumVersion}（随 iOS 版安装）` },
+    { device: platforms.macos.device, value: `${platforms.macos.name} ${platforms.macos.minimumVersion}` },
+  ],
+  stepsTitle: "安装步骤",
+  steps: [
+    {
+      title: "安装 TestFlight",
+      body: "TestFlight 是 Apple 官方的测试版分发 App。在 App Store 搜索 “TestFlight” 安装即可，Mac 上同样从 App Store 安装。",
+      link: { href: testflightAppUrl, label: "打开 TestFlight 的 App Store 页面" },
+    },
+    {
+      title: "在要使用的设备上打开邀请链接",
+      body: "iPhone 和 iPad 打开第一个链接，Mac 打开第二个链接。请直接在要安装的那台设备上打开，链接会跳转到 TestFlight。",
+    },
+    {
+      title: "接受邀请并安装",
+      body: "在 TestFlight 里点「接受」，再点「安装」。装好后 MiniBili 会和普通 App 一样出现在主屏幕上，Mac 上在“应用程序”文件夹里。",
+    },
+    {
+      title: "Apple Watch 无需单独安装",
+      body: "Apple Watch 版内置在 iOS 版中，装好 iPhone 版后会一起安装。如果手表上没有出现，可以在 iPhone 的「Watch」App 里找到 MiniBili 并点「安装」。",
+      link: { href: "/apple-watch/", label: "了解 Apple Watch 版" },
+    },
+    {
+      title: "保持更新",
+      body: "TestFlight 的每个测试版本都有有效期（Apple 规定最长 90 天），过期后就无法打开。建议在 TestFlight 里打开 MiniBili 的「自动更新」，或者在过期前手动更新到最新版本。",
+    },
+  ],
+  fullTitle: "名额满了怎么办？",
+  fullBody: `Apple 规定每个 App 最多邀请 ${testflightMaxTesters} 名外部测试者。打开链接时如果提示名额已满，说明当前公开名额已经用完，可以：`,
+  fullItems: [
+    { text: "加入 Telegram 群组，名额重新开放时会在群里通知。", link: { href: telegramUrl, label: "Telegram 群组" } },
+    { text: `在爱发电赞助${sponsorship.keepTestingTiers}档位，可长期保留测试资格，不受公测名额清理影响。赞助不会解锁额外 App 功能。`, link: { href: sponsorship.url, label: "爱发电" } },
+  ],
+  channelTitle: "先行版与公开版",
+  channelBody: `更新日志里会标注每个构建的类型。标为「先行版」的构建发布满 30 天后，会自动开放给公开 TestFlight 群组，整个过程自动完成，不再另行通知。爱发电${sponsorship.perksTier}赞助者可以更快收到 TestFlight 更新。`,
+  changelogLink: { href: "/changelog/", label: "查看更新日志" },
+  qaTitle: "安装相关问题",
+  qa: [
+    { q: "有 App Store 版本或 IPA 下载吗？", a: "没有。TestFlight 是唯一的安装渠道，MiniBili 不会上架 App Store，也不会提供 IPA 下载或任何第三方分发。" },
+    { q: "系统版本不够怎么办？", a: `目前没有支持更低系统版本的计划。已发布平台的最低要求都是 26.0+。` },
+    { q: "以前装过独立的 Apple Watch 测试版，还要继续用吗？", a: "不用。独立的 watchOS 测试入口已经停止更新，Apple Watch 版已经合并到 iOS 版本中，安装 iPhone 版即可。" },
+    { q: "装好以后需要登录 B站账号吗？", a: "不登录也可以浏览和播放公开视频；登录后可以使用动态、点赞投币、收藏、私信等账号功能。登录凭证保存在设备的钥匙串里。" },
+  ],
+  helpTitle: "还是装不上？",
+  helpBody: "可以在 Telegram 群组提问，或者在 GitHub 提交 Issue。",
+  help: [
+    { href: telegramUrl, label: "Telegram 群组" },
+    { href: issuesUrl, label: "GitHub Issues" },
+  ],
+};
+
+const en: typeof zh = {
+  title: "How to Install MiniBili with TestFlight",
+  description: "Install MiniBili for free with Apple TestFlight: get TestFlight, open the invite link on your iPhone, iPad or Mac, and tap Install. Apple Watch comes with iOS.",
+  home: { name: "Home", url: `${siteBase}en/` },
+  crumb: "Install guide",
+  eyebrow: "Install guide",
+  h1: "Install MiniBili with TestFlight",
+  intro: "MiniBili is distributed only through Apple's TestFlight. It is not on the App Store and there is no IPA. Installing takes three steps: get TestFlight, open the invite link on the device you want to use, then tap “Install” in TestFlight.",
+  linksTitle: "Invite links",
+  links: [
+    { device: "iPhone · iPad · Apple Watch", url: platforms.ios.downloadUrl, note: `Requires ${platforms.ios.name} / ${platforms.ipados.name} ${platforms.ios.minimumVersion}. All three devices share this link; the Apple Watch app ships inside the iOS app.` },
+    { device: "Mac", url: platforms.macos.downloadUrl, note: `Requires ${platforms.macos.name} ${platforms.macos.minimumVersion}. Mac has its own link.` },
+  ],
+  open: "Open in TestFlight",
+  requirementsTitle: "Requirements",
+  requirements: [
+    { device: platforms.ios.device, value: `${platforms.ios.name} ${platforms.ios.minimumVersion}` },
+    { device: platforms.ipados.device, value: `${platforms.ipados.name} ${platforms.ipados.minimumVersion}` },
+    { device: platforms.watchos.device, value: `${platforms.watchos.name} ${platforms.watchos.minimumVersion} (installs with the iOS app)` },
+    { device: platforms.macos.device, value: `${platforms.macos.name} ${platforms.macos.minimumVersion}` },
+  ],
+  stepsTitle: "Steps",
+  steps: [
+    {
+      title: "Install TestFlight",
+      body: "TestFlight is Apple's official app for beta testing. Search for “TestFlight” on the App Store and install it; on a Mac, install it from the Mac App Store.",
+      link: { href: testflightAppUrl, label: "Open TestFlight on the App Store" },
+    },
+    {
+      title: "Open the invite link on the device you want to use",
+      body: "Use the first link on iPhone and iPad and the second link on Mac. Open it directly on the device you are installing on; it hands off to TestFlight.",
+    },
+    {
+      title: "Accept and install",
+      body: "Tap “Accept”, then “Install” in TestFlight. MiniBili then appears on your Home Screen like any other app, or in the Applications folder on a Mac.",
+    },
+    {
+      title: "Apple Watch installs automatically",
+      body: "The Apple Watch app ships inside the iOS app and installs with it. If it does not show up on your watch, open the Watch app on your iPhone, find MiniBili and tap “Install”.",
+      link: { href: "/en/apple-watch/", label: "About the Apple Watch app" },
+    },
+    {
+      title: "Keep it updated",
+      body: "Every TestFlight build expires (Apple allows up to 90 days) and stops opening after that. Turn on Automatic Updates for MiniBili in TestFlight, or update manually before a build expires.",
+    },
+  ],
+  fullTitle: "What if the beta is full?",
+  fullBody: `Apple allows up to ${testflightMaxTesters} external testers per app. If the link says the beta is full, all public seats are taken for now. You can:`,
+  fullItems: [
+    { text: "Join the Telegram group, where new openings are announced.", link: { href: telegramUrl, label: "Telegram group" } },
+    { text: `Sponsor on Afdian at the ${sponsorship.keepTestingTiers} tiers to keep your TestFlight access long term. Sponsorship never unlocks extra app features.`, link: { href: sponsorship.url, label: "Afdian" } },
+  ],
+  channelTitle: "Early-access and public builds",
+  channelBody: `The changelog labels every build. A build marked “先行版” (early access) opens to the public TestFlight group automatically 30 days after release, with no separate announcement. Afdian sponsors at the ${sponsorship.perksTier} tier get TestFlight updates sooner.`,
+  changelogLink: { href: "/changelog/", label: "Read the changelog (Chinese)" },
+  qaTitle: "Installation questions",
+  qa: [
+    { q: "Is there an App Store version or an IPA?", a: "No. TestFlight is the only way to install MiniBili. It will not be published on the App Store, and no IPA or third-party distribution is provided." },
+    { q: "My OS version is too old. What can I do?", a: "There are no plans to support older OS versions. Every released platform requires 26.0 or later." },
+    { q: "I used the separate Apple Watch beta before. Do I still need it?", a: "No. The separate watchOS beta is no longer updated; the Apple Watch app now ships inside the iOS app." },
+    { q: "Do I need to sign in to Bilibili after installing?", a: "You can browse and play public videos without signing in. Signing in unlocks the following feed, likes, coins, favorites and direct messages. Your credentials stay in your device's Keychain." },
+  ],
+  helpTitle: "Still stuck?",
+  helpBody: "Ask in the Telegram group or open an issue on GitHub.",
+  help: [
+    { href: telegramUrl, label: "Telegram group" },
+    { href: issuesUrl, label: "GitHub Issues" },
+  ],
+};
+
+const t = lang === "zh" ? zh : en;
+const isExternal = (href: string) => href.startsWith("http");
+---
+
+<Layout title={t.title} description={t.description} {lang} alternates={{ "zh-CN": "/install/", en: "/en/install/" }}>
+  <BreadcrumbSchema
+    items={[t.home, { name: t.crumb, url: new URL(Astro.url.pathname, siteBase).href }]}
+    slot="head"
+  />
+  <main class="mx-auto max-w-3xl px-4 pb-16 pt-24 sm:px-6 sm:pt-28">
+    <Breadcrumbs items={[{ label: t.crumb }]} {lang} />
+
+    <header class="text-center sm:text-left">
+      <p class="mb-2 text-sm font-semibold tracking-[0.15em] text-brand-ink">{t.eyebrow}</p>
+      <h1 class="mb-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">{t.h1}</h1>
+      <p class="text-balance leading-relaxed text-ink-muted">{t.intro}</p>
+    </header>
+
+    <section class="mt-10" aria-labelledby="install-links">
+      <h2 id="install-links" class="mb-4 text-xl font-bold tracking-tight text-ink">{t.linksTitle}</h2>
+      <div class="grid gap-3 sm:grid-cols-2">
+        {t.links.map((item) => (
+          <div class="glass flex flex-col rounded-3xl p-5">
+            <p class="font-semibold text-ink">{item.device}</p>
+            <p class="mt-1 flex-1 text-sm leading-relaxed text-ink-muted">{item.note}</p>
+            <a
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-4 inline-flex items-center justify-center gap-2 rounded-2xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+            >
+              <img src="/TestFlight.png" alt="" class="h-5 w-5 rounded" width="20" height="20" />
+              {t.open}
+            </a>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-10" aria-labelledby="install-requirements">
+      <h2 id="install-requirements" class="mb-4 text-xl font-bold tracking-tight text-ink">{t.requirementsTitle}</h2>
+      <dl class="glass divide-y divide-hairline/10 rounded-3xl px-5 text-sm">
+        {t.requirements.map((item) => (
+          <div class="flex items-center justify-between gap-4 py-3">
+            <dt class="font-medium text-ink">{item.device}</dt>
+            <dd class="text-right text-ink-muted">{item.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="mt-10" aria-labelledby="install-steps">
+      <h2 id="install-steps" class="mb-4 text-xl font-bold tracking-tight text-ink">{t.stepsTitle}</h2>
+      <ol class="space-y-3">
+        {t.steps.map((step, index) => (
+          <li class="glass flex gap-4 rounded-3xl p-5">
+            <span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-brand/10 text-sm font-bold text-brand-ink" aria-hidden="true">{index + 1}</span>
+            <div>
+              <h3 class="font-semibold text-ink">{step.title}</h3>
+              <p class="mt-1 text-sm leading-relaxed text-ink-muted">{step.body}</p>
+              {step.link && (
+                <a
+                  href={step.link.href}
+                  {...(isExternal(step.link.href) && { target: "_blank", rel: "noopener noreferrer" })}
+                  class="mt-2 inline-block text-sm font-medium text-brand-ink hover:underline"
+                >
+                  {step.link.label} →
+                </a>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section id="full" class="mt-10 scroll-mt-28" aria-labelledby="install-full">
+      <h2 id="install-full" class="mb-4 text-xl font-bold tracking-tight text-ink">{t.fullTitle}</h2>
+      <div class="glass rounded-3xl p-5 text-sm leading-relaxed text-ink-muted sm:p-6">
+        <p>{t.fullBody}</p>
+        <ul class="mt-3 list-disc space-y-2 pl-5">
+          {t.fullItems.map((item) => (
+            <li>
+              {item.text}
+              <a href={item.link.href} target="_blank" rel="noopener noreferrer" class="ml-1 font-medium text-brand-ink hover:underline">{item.link.label} →</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="mt-10" aria-labelledby="install-channel">
+      <h2 id="install-channel" class="mb-4 text-xl font-bold tracking-tight text-ink">{t.channelTitle}</h2>
+      <div class="glass rounded-3xl p-5 text-sm leading-relaxed text-ink-muted sm:p-6">
+        <p>{t.channelBody}</p>
+        <a href={t.changelogLink.href} class="mt-2 inline-block font-medium text-brand-ink hover:underline">{t.changelogLink.label} →</a>
+      </div>
+    </section>
+
+    <section class="mt-10" aria-labelledby="install-qa">
+      <h2 id="install-qa" class="mb-4 text-xl font-bold tracking-tight text-ink">{t.qaTitle}</h2>
+      <div class="glass divide-y divide-hairline/10 rounded-3xl px-5 sm:px-6">
+        {t.qa.map((item) => (
+          <div class="py-4">
+            <h3 class="font-semibold text-ink">{item.q}</h3>
+            <p class="mt-1 text-sm leading-relaxed text-ink-muted">{item.a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-10 text-center" aria-labelledby="install-help">
+      <h2 id="install-help" class="text-lg font-bold tracking-tight text-ink">{t.helpTitle}</h2>
+      <p class="mt-1 text-sm text-ink-muted">{t.helpBody}</p>
+      <div class="mt-4 flex flex-wrap justify-center gap-2">
+        {t.help.map((item) => (
+          <a href={item.href} target="_blank" rel="noopener noreferrer" class="glass rounded-2xl px-5 py-2.5 text-sm font-semibold text-ink transition-all hover:-translate-y-0.5">{item.label}</a>
+        ))}
+      </div>
+    </section>
+  </main>
+  <BackToTop />
+</Layout>

@@ -1,0 +1,215 @@
+---
+// Apple Watch 版介绍页（/apple-watch/ 与 /en/apple-watch/ 共用）
+// 功能描述来自更新日志（Apple Watch 首个版本与 Build 1062 的手表版更新），新增功能时同步修改这里
+import BackToTop from "@components/ui/BackToTop.astro";
+import Breadcrumbs from "@components/ui/Breadcrumbs.astro";
+import BreadcrumbSchema from "@components/seo/BreadcrumbSchema.astro";
+import Layout from "@layouts/Layout.astro";
+import { AppPlatform, DeviceType } from "config";
+import { changelog } from "config/changelog";
+import { productFacts } from "config/productFacts";
+import { screenshots } from "config/screenshots";
+import type { Lang } from "../../i18n/ui";
+import { normalizeEntry, updateGroups, withAnchors } from "../../lib/changelog";
+import { getResponsiveImage } from "../../lib/images";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = "zh" } = Astro.props;
+const { platforms } = productFacts;
+const siteBase = Astro.site?.href ?? "https://minibili.zhaohe.org/";
+const watchVersion = `${platforms.watchos.name} ${platforms.watchos.minimumVersion}`;
+
+const shots = await Promise.all(
+  (screenshots[DeviceType.watchOS] ?? []).map(async (shot) => ({ ...(await getResponsiveImage(shot.src)), label: shot[lang] })),
+);
+
+// 最近一次包含 Apple Watch 改动的构建
+const mentionsWatch = (text: string) => text.includes("Apple Watch");
+const watchRelease = withAnchors(changelog)
+  .map((release) => ({
+    release,
+    count: updateGroups.reduce(
+      (total, { key }) => total + (release.updates[key] ?? []).filter((entry) => mentionsWatch(normalizeEntry(entry).text)).length,
+      0,
+    ),
+  }))
+  .find(({ release, count }) => count > 0 || release.platforms.includes(AppPlatform.watchOS));
+
+const zh = {
+  title: "在 Apple Watch 上看 B站 - MiniBili 手表版",
+  description: `MiniBili 的 Apple Watch 版可以在手表上搜索、浏览和播放 B站视频，支持稍后再看、历史记录、收藏和扫码登录。手表版内置在 iOS 版中，需要 ${watchVersion}，通过 TestFlight 免费安装。`,
+  home: { name: "首页", url: siteBase },
+  crumb: "Apple Watch",
+  eyebrow: "MiniBili for Apple Watch",
+  h1: "在 Apple Watch 上看 B站",
+  intro: `MiniBili 是一款免费、无广告的 B站第三方客户端，它的 Apple Watch 版可以直接在手表上搜索、浏览和播放视频。手表版内置在 iOS 版里，在 iPhone 上安装 MiniBili 就能用，需要 ${watchVersion}。`,
+  download: "通过 TestFlight 安装 iPhone 版",
+  guide: "查看安装指南",
+  guideHref: "/install/",
+  shotsLabel: "Apple Watch 截图",
+  alt: (label: string) => `MiniBili Apple Watch 截图：${label}`,
+  featuresTitle: "手表上能做什么",
+  features: [
+    { title: "首页入口", body: "推荐、搜索、稍后再看、历史记录、我的收藏都在第一屏，登录后最上面显示「继续观看」。" },
+    { title: "播放视频", body: "在详情页点「播放」就能在手表上看。Series 9、Ultra 2 及更新的机型可以用双指互点来播放。" },
+    { title: "稍后再看", body: "在视频列表里左滑一条就能加入稍后再看，详情页也有按钮；在稍后再看里左滑可以移除。" },
+    { title: "搜索", body: "搜索框就在页面顶部，会记住最近搜过的词。" },
+    { title: "顺手浏览", body: "一屏显示三条视频，滑到底自动加载下一页，封面加载更快、更省流量。" },
+    { title: "登录同步", body: "在 iPhone 上登录、退出或换号，手表会自动跟上；也可以在手表上扫码登录。" },
+  ],
+  languages: "界面支持简体中文、繁体中文和英文。",
+  installTitle: "怎么安装",
+  installSteps: [
+    "在 iPhone 上安装 TestFlight，然后打开 iPhone 版的邀请链接。",
+    "在 TestFlight 里安装 MiniBili，手表版会随 iOS 版一起安装。如果手表上没有出现，在 iPhone 的「Watch」App 里找到 MiniBili 并点「安装」。",
+    "在 iPhone 上登录 B站账号，手表会自动同步登录状态；也可以直接在手表上扫码登录。",
+  ],
+  releaseLabel: (build: number, version: string, date: string, count: number) =>
+    `最近的 Apple Watch 更新：Build ${build}（${version}，${date}）${count > 0 ? `，${count} 项手表相关改动` : ""}`,
+  qaTitle: "常见问题",
+  qa: [
+    { q: "一定要有 iPhone 吗？", a: "需要。Apple Watch 版内置在 iOS 版里，要先在配对的 iPhone 上通过 TestFlight 安装 MiniBili。" },
+    { q: "支持哪些 Apple Watch？", a: `能升级到 ${watchVersion} 的 Apple Watch 都可以使用。双指互点播放需要 Series 9、Ultra 2 或更新的机型。` },
+    { q: "手表版收费吗？", a: "不收费。MiniBili 完全免费，没有广告，也没有付费才能解锁的功能。" },
+    { q: "以前装的独立手表测试版还能用吗？", a: "独立的 watchOS 测试入口已经停止更新。请安装 iOS 版，手表版会随之安装。" },
+  ],
+};
+
+const en: typeof zh = {
+  title: "Watch Bilibili on Apple Watch - MiniBili",
+  description: "MiniBili's Apple Watch app lets you search, browse and play Bilibili videos on your wrist, with Watch Later, history and favorites. Free on TestFlight.",
+  home: { name: "Home", url: `${siteBase}en/` },
+  crumb: "Apple Watch",
+  eyebrow: "MiniBili for Apple Watch",
+  h1: "Watch Bilibili on your Apple Watch",
+  intro: `MiniBili is a free, ad-free third-party Bilibili client, and its Apple Watch app lets you search, browse and play videos right on your watch. The watch app ships inside the iOS app, so installing MiniBili on your iPhone is all it takes. It requires ${watchVersion}.`,
+  download: "Get the iPhone app on TestFlight",
+  guide: "Read the install guide",
+  guideHref: "/en/install/",
+  shotsLabel: "Apple Watch screenshots",
+  alt: (label: string) => `MiniBili on Apple Watch: ${label}`,
+  featuresTitle: "What you can do on the watch",
+  features: [
+    { title: "Home shortcuts", body: "Recommended, Search, Watch Later, History and Favorites are all on the first screen, with “Continue watching” at the top once you sign in." },
+    { title: "Play videos", body: "Tap “Play” on a video page to watch it on your wrist. On Series 9, Ultra 2 and later you can start playback with Double Tap." },
+    { title: "Watch Later", body: "Swipe left on a video in any list to save it to Watch Later, or use the button on the video page. Swipe left in Watch Later to remove it." },
+    { title: "Search", body: "The search field sits at the top of the screen and remembers your recent searches." },
+    { title: "Easy browsing", body: "Three videos fit on one screen, the next page loads automatically when you reach the bottom, and thumbnails load faster with less data." },
+    { title: "Synced sign-in", body: "Sign in, sign out or switch accounts on your iPhone and the watch follows. You can also sign in on the watch with a QR code." },
+  ],
+  languages: "The interface is available in English, Simplified Chinese and Traditional Chinese.",
+  installTitle: "How to install",
+  installSteps: [
+    "Install TestFlight on your iPhone, then open the iPhone invite link.",
+    "Install MiniBili in TestFlight; the watch app installs with the iOS app. If it does not appear on your watch, open the Watch app on your iPhone, find MiniBili and tap “Install”.",
+    "Sign in to Bilibili on your iPhone and the watch picks it up automatically, or sign in on the watch with a QR code.",
+  ],
+  releaseLabel: (build: number, _version: string, date: string, count: number) =>
+    `Latest Apple Watch update: Build ${build} (${date})${count > 0 ? `, ${count} watch changes` : ""}`,
+  qaTitle: "FAQ",
+  qa: [
+    { q: "Do I need an iPhone?", a: "Yes. The Apple Watch app ships inside the iOS app, so you install MiniBili on your paired iPhone through TestFlight first." },
+    { q: "Which Apple Watch models work?", a: `Any Apple Watch that runs ${watchVersion}. Starting playback with Double Tap needs a Series 9, Ultra 2 or later.` },
+    { q: "Does the watch app cost anything?", a: "No. MiniBili is completely free, with no ads and no paid features." },
+    { q: "Can I keep using the old standalone watch beta?", a: "The separate watchOS beta is no longer updated. Install the iOS app instead and the watch app comes with it." },
+  ],
+};
+
+const t = lang === "zh" ? zh : en;
+---
+
+<Layout title={t.title} description={t.description} {lang} alternates={{ "zh-CN": "/apple-watch/", en: "/en/apple-watch/" }}>
+  <BreadcrumbSchema
+    items={[t.home, { name: t.crumb, url: new URL(Astro.url.pathname, siteBase).href }]}
+    slot="head"
+  />
+  <main class="mx-auto max-w-3xl px-4 pb-16 pt-24 sm:px-6 sm:pt-28">
+    <Breadcrumbs items={[{ label: t.crumb }]} {lang} />
+
+    <header class="text-center sm:text-left">
+      <p class="mb-2 text-sm font-semibold tracking-[0.15em] text-brand-ink">{t.eyebrow}</p>
+      <h1 class="mb-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">{t.h1}</h1>
+      <p class="text-balance leading-relaxed text-ink-muted">{t.intro}</p>
+      <div class="mt-6 flex flex-col items-center gap-3 sm:flex-row">
+        <a
+          href={platforms.watchos.downloadUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-700 sm:w-auto"
+        >
+          <img src="/TestFlight.png" alt="" class="h-5 w-5 rounded" width="20" height="20" />
+          {t.download}
+        </a>
+        <a href={t.guideHref} class="glass inline-flex w-full items-center justify-center rounded-2xl px-5 py-3 text-sm font-semibold text-ink transition-all hover:-translate-y-0.5 sm:w-auto">
+          {t.guide}
+        </a>
+      </div>
+    </header>
+
+    <ul class="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4" aria-label={t.shotsLabel}>
+      {shots.map((shot) => (
+        <li class="flex flex-col items-center gap-2">
+          <img
+            src={shot.src}
+            srcset={shot.srcset}
+            sizes="(min-width: 640px) 160px, 45vw"
+            width={shot.width}
+            height={shot.height}
+            alt={t.alt(shot.label)}
+            decoding="async"
+            class="h-auto w-full max-w-[180px] rounded-[1.75rem] shadow-glass-lg ring-1 ring-hairline/10"
+          />
+          <span class="text-xs font-medium text-ink-subtle">{shot.label}</span>
+        </li>
+      ))}
+    </ul>
+
+    <section class="mt-12" aria-labelledby="watch-features">
+      <h2 id="watch-features" class="mb-4 text-xl font-bold tracking-tight text-ink">{t.featuresTitle}</h2>
+      <div class="grid gap-3 sm:grid-cols-2">
+        {t.features.map((feature) => (
+          <div class="glass rounded-3xl p-5">
+            <h3 class="font-semibold text-ink">{feature.title}</h3>
+            <p class="mt-1 text-sm leading-relaxed text-ink-muted">{feature.body}</p>
+          </div>
+        ))}
+      </div>
+      <p class="mt-3 text-sm text-ink-muted">{t.languages}</p>
+      {watchRelease && (
+        <a href={`/changelog/#${watchRelease.release.anchor}`} class="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-brand-ink hover:underline">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
+          {t.releaseLabel(watchRelease.release.build, watchRelease.release.version, watchRelease.release.date, watchRelease.count)}
+        </a>
+      )}
+    </section>
+
+    <section class="mt-12" aria-labelledby="watch-install">
+      <h2 id="watch-install" class="mb-4 text-xl font-bold tracking-tight text-ink">{t.installTitle}</h2>
+      <ol class="space-y-3">
+        {t.installSteps.map((step, index) => (
+          <li class="glass flex gap-4 rounded-3xl p-5">
+            <span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-brand/10 text-sm font-bold text-brand-ink" aria-hidden="true">{index + 1}</span>
+            <p class="text-sm leading-relaxed text-ink-muted">{step}</p>
+          </li>
+        ))}
+      </ol>
+      <a href={t.guideHref} class="mt-3 inline-block text-sm font-medium text-brand-ink hover:underline">{t.guide} →</a>
+    </section>
+
+    <section class="mt-12" aria-labelledby="watch-qa">
+      <h2 id="watch-qa" class="mb-4 text-xl font-bold tracking-tight text-ink">{t.qaTitle}</h2>
+      <div class="glass divide-y divide-hairline/10 rounded-3xl px-5 sm:px-6">
+        {t.qa.map((item) => (
+          <div class="py-4">
+            <h3 class="font-semibold text-ink">{item.q}</h3>
+            <p class="mt-1 text-sm leading-relaxed text-ink-muted">{item.a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+  <BackToTop />
+</Layout>

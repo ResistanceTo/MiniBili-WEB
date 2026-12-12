@@ -1,12 +1,20 @@
 ---
 import type { BreadcrumbsProps } from "config";
 import { FiChevronRight, FiHome } from "react-icons/fi";
+import type { Lang } from "../../i18n/ui";
 
-const { items } = Astro.props as BreadcrumbsProps;
+interface Props extends BreadcrumbsProps {
+  lang?: Lang;
+}
+
+const { items, lang = "zh" } = Astro.props;
+const t = lang === "zh"
+  ? { nav: "面包屑导航", home: "返回首页", homeHref: "/" }
+  : { nav: "Breadcrumb", home: "Back to home", homeHref: "/en/" };
 ---
 
-<nav aria-label="面包屑导航" class="mb-8 flex items-center gap-1.5 text-sm text-ink-subtle">
-  <a href="/" class="-ml-2 rounded-lg p-2 transition-colors hover:text-ink" aria-label="返回首页">
+<nav aria-label={t.nav} class="mb-8 flex items-center gap-1.5 text-sm text-ink-subtle">
+  <a href={t.homeHref} class="-ml-2 rounded-lg p-2 transition-colors hover:text-ink" aria-label={t.home}>
     <FiHome className="h-4 w-4" />
   </a>
   {items.map(({ label, href }) => (

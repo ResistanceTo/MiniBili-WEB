@@ -27,6 +27,10 @@ const lastCommitDate = (file) => {
 };
 
 const pageLastmod = {
+  "/install/": lastCommitDate("src/components/pages/InstallGuide.astro"),
+  "/en/install/": lastCommitDate("src/components/pages/InstallGuide.astro"),
+  "/apple-watch/": lastCommitDate("src/components/pages/AppleWatch.astro"),
+  "/en/apple-watch/": lastCommitDate("src/components/pages/AppleWatch.astro"),
   "/roadmap/": lastCommitDate("src/config/roadmap.ts"),
   "/privacy/": legalDocumentDate("./src/data/legal/privacy_zh.md"),
   "/terms/": legalDocumentDate("./src/data/legal/terms_zh.md"),
@@ -60,7 +64,14 @@ export default defineConfig({
         if (item.url.includes('/changelog')) {
           return { ...item, priority: 0.8, lastmod: latestReleaseDate };
         }
-        const lastmod = pageLastmod[new URL(item.url).pathname];
+        const pathname = new URL(item.url).pathname;
+        const lastmod = pageLastmod[pathname];
+        if (pathname === '/install/' || pathname === '/apple-watch/') {
+          return { ...item, priority: 0.8, ...(lastmod && { lastmod }) };
+        }
+        if (pathname === '/en/install/' || pathname === '/en/apple-watch/') {
+          return { ...item, priority: 0.7, ...(lastmod && { lastmod }) };
+        }
         if (item.url.includes('/roadmap')) {
           return { ...item, priority: 0.6, ...(lastmod && { lastmod }) };
         }

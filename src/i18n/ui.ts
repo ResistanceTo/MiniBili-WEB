@@ -17,6 +17,7 @@ export const ui = {
 				{ href: "/#features", label: "功能" },
 				{ href: "/#changelog", label: "更新" },
 				{ href: "/#faq", label: "FAQ" },
+				{ href: "/install/", label: "安装" },
 				{ href: "/roadmap/", label: "路线图" },
 			],
 			utility: [
@@ -36,6 +37,8 @@ export const ui = {
 			sponsor: "爱发电赞助",
 			latest: (build: number, date: string) => `最新版本 Build ${build} · ${date}`,
 			requirement: "需先在 App Store 安装 TestFlight",
+			installGuide: "安装指南",
+			installHref: "/install/",
 			chooseOther: "选择其他平台",
 			currentDevice: "当前设备",
 			watchNote: "随 iOS 版安装",
@@ -62,6 +65,8 @@ export const ui = {
 			disclaimer: "非官方第三方客户端，与哔哩哔哩官方无关，仅供学习和个人使用。",
 			nav: "页脚导航",
 			links: [
+				{ href: "/install/", label: "安装指南" },
+				{ href: "/apple-watch/", label: "Apple Watch 版" },
 				{ href: "/changelog/", label: "更新日志" },
 				{ href: "/rss.xml", label: "RSS 订阅" },
 				{ href: "/roadmap/", label: "路线图" },
@@ -83,6 +88,7 @@ export const ui = {
 				{ href: "/en/#screenshots", label: "Screenshots" },
 				{ href: "/en/#features", label: "Features" },
 				{ href: "/en/#faq", label: "FAQ" },
+				{ href: "/en/install/", label: "Install" },
 				{ href: "/changelog/", label: "Changelog" },
 			],
 			utility: [
@@ -102,6 +108,8 @@ export const ui = {
 			sponsor: "Sponsor on Afdian",
 			latest: (build: number, date: string) => `Latest: Build ${build} · ${date}`,
 			requirement: "Requires the TestFlight app from the App Store",
+			installGuide: "Install guide",
+			installHref: "/en/install/",
 			chooseOther: "Choose another platform",
 			currentDevice: "This device",
 			watchNote: "installs with the iOS app",
@@ -128,6 +136,8 @@ export const ui = {
 			disclaimer: "MiniBili is an unofficial third-party client and is not affiliated with Bilibili.",
 			nav: "Footer navigation",
 			links: [
+				{ href: "/en/install/", label: "Install guide" },
+				{ href: "/en/apple-watch/", label: "Apple Watch" },
 				{ href: "/changelog/", label: "Changelog (Chinese)" },
 				{ href: "/rss.xml", label: "RSS" },
 				{ href: "/privacy/?lang=en", label: "Privacy Policy" },

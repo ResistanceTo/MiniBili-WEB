@@ -65,6 +65,8 @@ export const communityLinks = [
 export const pageLinks = [
 	link("MiniBili 中文官网", `${site}/`, "产品介绍、截图、功能、常见问题与下载入口"),
 	link("MiniBili English site", `${site}/en/`, "English overview, features and FAQ"),
+	link("安装指南", `${site}/install/`, "通过 TestFlight 安装的步骤、系统要求、名额已满与测试版过期的处理"),
+	link("Apple Watch 版", `${site}/apple-watch/`, "手表上能做什么、怎么安装、支持哪些机型"),
 	link("更新日志", `${site}/changelog/`, "每个 Build 的新功能、优化改进与问题修复"),
 	link("开发路线图", `${site}/roadmap/`, "各平台的开发进度与计划"),
 	link("隐私政策", `${site}/privacy/`, "App 的数据处理方式与隐私说明"),

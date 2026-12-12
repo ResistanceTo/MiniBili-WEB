@@ -4,9 +4,11 @@ import { type Lang, ui } from "../../i18n/ui";
 
 interface Props {
   lang?: Lang;
+  // 当前页面另一种语言版本的路径（来自 Layout 的 alternates），没有时回到对应语言的首页
+  switchHref?: string;
 }
 
-const { lang = "zh" } = Astro.props;
+const { lang = "zh", switchHref } = Astro.props;
 const t = ui[lang];
 // 首页锚点导航；非首页时锚点指向首页对应片段
 const { links: navLinks, utility: utilityLinks, switchLang } = t.nav;
@@ -49,7 +51,7 @@ const { links: navLinks, utility: utilityLinks, switchLang } = t.nav;
       </div>
 
       <a
-        href={switchLang.href}
+        href={switchHref ?? switchLang.href}
         hreflang={switchLang.hreflang}
         lang={switchLang.hreflang}
         title={switchLang.title}

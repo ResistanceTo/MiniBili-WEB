@@ -36,6 +36,7 @@ const alternateLinks = alternates
     ]
   : [];
 const isZh = lang === "zh";
+const switchHref = alternates?.[isZh ? "en" : "zh-CN"];
 const ogImageAlt = isZh
   ? "MiniBili：更纯粹的 B站体验。免费、无广告、无跟踪器的第三方客户端，支持 iPhone、iPad、Mac 与 Apple Watch"
   : "MiniBili: a cleaner Bilibili experience. A free, ad-free, tracker-free client for iPhone, iPad, Mac and Apple Watch";
@@ -135,7 +136,7 @@ const ogImageAlt = isZh
       <span class="aurora-grain"></span>
     </div>
 
-    {showNavbar && <Navbar {lang} />}
+    {showNavbar && <Navbar {lang} {switchHref} />}
     <div class="relative z-10 flex min-h-screen flex-col">
       <div class="flex-1">
         <slot />
