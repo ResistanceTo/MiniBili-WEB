@@ -3,7 +3,9 @@
 # 所以 Cache-Control 只写在具体规则里，HTML 沿用平台默认的 public, max-age=0, must-revalidate
 # CSP 中放行的第三方只有 Cloudflare Web Analytics 的脚本（static.cloudflareinsights.com）
 # 数据上报走本站的 /cdn-cgi/rum，属于同源请求，所以 connect-src 不需要额外放行
+# HSTS 只写在这里；如果以后改在 Cloudflare 控制台开启，需要删掉这一行，避免重复
 /*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
   Permissions-Policy: browsing-topics=()
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY

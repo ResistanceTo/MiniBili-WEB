@@ -1,12 +1,36 @@
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import tailwind from "@astrojs/tailwind";
+import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { defineConfig } from "astro/config";
 import { generateResponsiveImages } from "./scripts/images.mjs";
 import { changelog } from "./src/config/changelog";
 
 // 最新一次版本更新的日期，作为首页与更新日志页的 lastmod
 const latestReleaseDate = changelog[0].date;
+
+// 法律文档开头写明的日期，例如 “**最后更新日期：** 2025年10月12日” -> "2025-10-12"
+const legalDocumentDate = (file) => {
+  const match = readFileSync(new URL(file, import.meta.url), "utf8").match(/(\d{4})年(\d{1,2})月(\d{1,2})日/);
+  return match ? `${match[1]}-${match[2].padStart(2, "0")}-${match[3].padStart(2, "0")}` : undefined;
+};
+
+// 内容文件最后一次提交的时间；浅克隆（例如 CI 的 depth=1）没有真实历史，这时不输出 lastmod
+const lastCommitDate = (file) => {
+  try {
+    if (execFileSync("git", ["rev-parse", "--is-shallow-repository"], { encoding: "utf8" }).trim() !== "false") return undefined;
+    return execFileSync("git", ["log", "-1", "--format=%cI", "--", file], { encoding: "utf8" }).trim() || undefined;
+  } catch {
+    return undefined;
+  }
+};
+
+const pageLastmod = {
+  "/roadmap/": lastCommitDate("src/config/roadmap.ts"),
+  "/privacy/": legalDocumentDate("./src/data/legal/privacy_zh.md"),
+  "/terms/": legalDocumentDate("./src/data/legal/terms_zh.md"),
+};
 
 export default defineConfig({
   site: 'https://minibili.zhaohe.org',
@@ -36,10 +60,11 @@ export default defineConfig({
         if (item.url.includes('/changelog')) {
           return { ...item, priority: 0.8, lastmod: latestReleaseDate };
         }
+        const lastmod = pageLastmod[new URL(item.url).pathname];
         if (item.url.includes('/roadmap')) {
-          return { ...item, priority: 0.6 };
+          return { ...item, priority: 0.6, ...(lastmod && { lastmod }) };
         }
-        return { ...item, priority: 0.5 };
+        return { ...item, priority: 0.5, ...(lastmod && { lastmod }) };
       },
     }),
   ],

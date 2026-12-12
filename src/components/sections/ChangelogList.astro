@@ -2,12 +2,25 @@
 import { changelog } from "config/changelog";
 import { FiCheck, FiChevronDown, FiRss } from "react-icons/fi";
 import { countUpdates, normalizeEntry, platformOrder, updateGroups, withAnchors } from "../../lib/changelog";
+import { getImageSize } from "../../lib/images";
 
 // 默认显示的版本数，其余版本仍在 HTML 中（便于搜索引擎与无 JS 访问），由脚本折叠
 const INITIAL_COUNT = 20;
 
 const releases = withAnchors(changelog);
 const latest = releases[0];
+
+// 更新条目里的示意图：构建时读取尺寸，输出 width/height
+const imageSources = [
+  ...new Set(
+    releases.flatMap((release) =>
+      updateGroups.flatMap(({ key }) =>
+        (release.updates[key] ?? []).flatMap((entry) => normalizeEntry(entry).images.filter((image) => !image.endsWith(".mp4"))),
+      ),
+    ),
+  ),
+];
+const imageSizes = new Map(await Promise.all(imageSources.map(async (src) => [src, await getImageSize(src)] as const)));
 
 const filters = [
   { key: "all", label: "全部" },
@@ -124,7 +137,7 @@ const statCards = [
                                 <video src={image} controls muted loop playsinline preload="metadata" aria-label={`${text}（演示视频 ${imageIndex + 1}）`}></video>
                               ) : (
                                 <a href={image} target="_blank" rel="noopener">
-                                  <img src={image} alt={`${text}（示意图 ${imageIndex + 1}）`} loading="lazy" decoding="async" />
+                                  <img src={image} alt={`${text}（示意图 ${imageIndex + 1}）`} width={imageSizes.get(image)?.width} height={imageSizes.get(image)?.height} loading="lazy" decoding="async" />
                                 </a>
                               ),
                             )}

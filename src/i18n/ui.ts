@@ -29,7 +29,7 @@ export const ui = {
 		hero: {
 			pill: "全苹果平台 · SwiftUI 原生打造",
 			slogan: ["更纯粹的", "B站", "体验"],
-			intro: "免费、无广告、无跟踪器的哔哩哔哩（B站）第三方客户端。支持 iPhone、iPad、Apple Watch 与 Mac，App 数据只保存在你的设备上。",
+			intro: "MiniBili 是一款免费、无广告、无跟踪器的哔哩哔哩（B站）第三方客户端，支持 iPhone、iPad、Apple Watch 与 Mac，App 数据只保存在你的设备上。",
 			badges: ["完全免费", "无广告", "无跟踪器"],
 			download: "通过 TestFlight 下载",
 			downloadFor: (device: string) => `下载 ${device} 版`,
@@ -95,7 +95,7 @@ export const ui = {
 		hero: {
 			pill: "Native SwiftUI · All Apple platforms",
 			slogan: ["A cleaner ", "Bilibili", " experience"],
-			intro: "A free, ad-free and tracker-free third-party Bilibili client for iPhone, iPad, Apple Watch and Mac. Your app data stays on your device.",
+			intro: "MiniBili is a free, ad-free and tracker-free third-party Bilibili client for iPhone, iPad, Apple Watch and Mac. Your app data stays on your device.",
 			badges: ["Free", "No ads", "No trackers"],
 			download: "Download via TestFlight",
 			downloadFor: (device: string) => `Get it for ${device}`,
