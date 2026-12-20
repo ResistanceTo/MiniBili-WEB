@@ -3,6 +3,17 @@ import { type ChangelogVersion, AppPlatform } from "./types";
 export const changelog: ChangelogVersion[] = [
 	{
 		version: "先行版",
+		build: 1076,
+		date: "2026-12-20",
+		updates: {
+			improvement: [
+				"更新提示",
+			],
+		},
+		platforms: [AppPlatform.iOS],
+	},
+	{
+		version: "先行版",
 		build: 1074,
 		date: "2026-12-20",
 		updates: {
