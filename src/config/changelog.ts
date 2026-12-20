@@ -3,6 +3,34 @@ import { type ChangelogVersion, AppPlatform } from "./types";
 export const changelog: ChangelogVersion[] = [
 	{
 		version: "先行版",
+		build: 1074,
+		date: "2026-12-20",
+		updates: {
+			feature: [
+				"支持账号密码登录。",
+				"消息页的「回复我的」「@我的」「收到的赞」支持点击后直接打开对应的评论。",
+				"支持通过 minibili://live/房间号 打开直播间。",
+			],
+			improvement: [
+				"优化首页「App 端推荐」重新登录后开始学习和记忆。",
+				"评论列表、专栏正文、消息列表的滑动更流畅。",
+				"长按倍速开始和结束时不再卡顿。",
+				"降低视频页环境光和壁纸模糊的性能开销。",
+			],
+			bugfix: [
+				"修复部分 iOS 27.2 测试版上，打开 App 后立即闪退。",
+				"修复首页推荐有时滑动一段后不再加载更多。",
+				"修复快退、快进时字幕被意外打开或关闭；关闭「自动开启字幕」后字幕仍会自动出现。",
+				"修复评论回复中的引号等符号显示为 &#39; 一类的代码。",
+				"修复部分评论的回复面板提示「加载回复失败」。",
+				"修复iPhone Duo 展开使用时，Mini 播放器全屏后转动手机会退出全屏。",
+				"修复Mac 上使用经典播放器，暂停后切到后台，App 会被系统关闭。",
+			],
+		},
+		platforms: [AppPlatform.iOS],
+	},
+	{
+		version: "先行版",
 		build: 1073,
 		date: "2026-12-20",
 		updates: {
