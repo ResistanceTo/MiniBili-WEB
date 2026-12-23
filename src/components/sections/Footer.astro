@@ -60,8 +60,16 @@ const socialLinks = [
         </div>
       </div>
 
-      <div class="border-t border-hairline/10 pt-5 text-center text-xs text-ink-subtle sm:text-left">
-        &copy; {new Date().getFullYear()} MiniBili · Made with ❤️ by ResistanceTo
+      <div class="flex flex-col items-center justify-between gap-3 border-t border-hairline/10 pt-5 text-center text-xs text-ink-subtle sm:flex-row sm:text-left">
+        <p>&copy; {new Date().getFullYear()} MiniBili · Made with ❤️ by ResistanceTo</p>
+        <p>
+          {t.otherApps.label}{lang === "zh" ? "：" : ": "}
+          {t.otherApps.links.map((link) => (
+            <a href={link.href} target="_blank" rel="noopener" class="text-ink-muted underline-offset-4 transition-colors hover:text-ink hover:underline">
+              {link.label}
+            </a>
+          ))}
+        </p>
       </div>
     </div>
   </div>

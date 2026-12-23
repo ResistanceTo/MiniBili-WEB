@@ -75,6 +75,10 @@ export const ui = {
 				{ href: "/en/", label: "English", hreflang: "en" },
 			],
 			social: { github: "网站源码", telegram: "Telegram 群组", homepage: "开发者主页" },
+			otherApps: {
+				label: "开发者的其他 App",
+				links: [{ href: "https://miniread.zhaohe.org/zh/", label: "MiniRead（EPUB、TXT 本地阅读器）" }],
+			},
 		},
 	},
 	en: {
@@ -145,6 +149,10 @@ export const ui = {
 				{ href: "/", label: "简体中文", hreflang: "zh-CN" },
 			],
 			social: { github: "Website source", telegram: "Telegram group", homepage: "Developer homepage" },
+			otherApps: {
+				label: "Also by the developer",
+				links: [{ href: "https://miniread.zhaohe.org/", label: "MiniRead (EPUB & TXT reader)" }],
+			},
 		},
 	},
 } as const;
