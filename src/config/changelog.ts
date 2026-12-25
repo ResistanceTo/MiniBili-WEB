@@ -3,6 +3,23 @@ import { type ChangelogVersion, AppPlatform } from "./types";
 export const changelog: ChangelogVersion[] = [
 	{
 		version: "先行版",
+		build: 1078,
+		date: "2026-12-25",
+		updates: {
+			improvement: [
+				"视频 CDN 统一恢复为自动选择线路。如需指定线路，可在「设置 → 画质与线路 → 视频 CDN」中重新选择。",
+				"视频备用线路优先使用普通 CDN 节点，减少屏蔽 PCDN 后的加载卡顿。",
+				"视频 CDN 的「基础 URL」和「备用 URL」优先选择非 PCDN 节点。",
+				"「新播放内核」起播更快，部分节点无法连接时自动切换到可用节点。",
+			],
+			bugfix: [
+				"修复使用「新播放内核」时，部分 CDN 节点无法连接导致视频长时间停在加载中。",
+			],
+		},
+		platforms: [AppPlatform.iOS],
+	},
+	{
+		version: "先行版",
 		build: 1077,
 		date: "2026-12-24",
 		updates: {
